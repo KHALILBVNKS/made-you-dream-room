@@ -1,250 +1,343 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Ideas Generator | by Khalil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --pinterest: #bd081c;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-bg: rgba(255,255,255,0.95);
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --shadow-lg: 0 20px 50px rgba(0,0,0,0.15);
+        }
 
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    min-height: 100vh;
-    color: #333;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-.navbar {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 2px 20px rgba(0,0,0,0.1);
-    padding: 1rem 0;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+            padding-top: 40px;
+        }
 
-.nav-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
+        /* --- Khalil's Branding --- */
+        .khalil-tag {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 10px 22px;
+            border-radius: 50px;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 9999;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            letter-spacing: 0.5px;
+        }
 
-.navbar h1 {
-    color: #667eea;
-    font-size: 1.8rem;
-}
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
 
-.nav-links {
-    display: flex;
-    gap: 1rem;
-}
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+            color: white;
+        }
 
-.filter-btn {
-    background: #667eea;
-    color: white;
-    border: none;
-    padding: 0.7rem 1.5rem;
-    border-radius: 25px;
-    cursor: pointer;
-    font-weight: 500;
-    transition: all 0.3s ease;
-}
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
 
-.filter-btn:hover, .filter-btn.active {
-    background: #764ba2;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-}
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
 
-.container {
-    max-width: 1200px;
-    margin: 2rem auto;
-    padding: 0 2rem;
-}
+        .form-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 24px;
+            margin: 30px 0;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255,255,255,0.4);
+        }
 
-.search-box {
-    position: relative;
-    max-width: 500px;
-    margin: 0 auto 2rem;
-}
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
 
-.search-box i {
-    position: absolute;
-    right: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #888;
-}
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #1e293b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
 
-#searchInput {
-    width: 100%;
-    padding: 1rem 3rem 1rem 1rem;
-    border: 2px solid #e1e5e9;
-    border-radius: 50px;
-    font-size: 1rem;
-    outline: none;
-    transition: all 0.3s ease;
-}
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #f1f5f9;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
 
-#searchInput:focus {
-    border-color: #667eea;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-}
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+        }
 
-.stats {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(255, 255, 255, 0.9);
-    padding: 1rem 2rem;
-    border-radius: 15px;
-    margin-bottom: 2rem;
-    backdrop-filter: blur(10px);
-}
+        .btn-generate {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 16px;
+            cursor: pointer;
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4);
+        }
 
-.ideas-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-    gap: 2rem;
-    margin-bottom: 2rem;
-}
+        .btn-generate:hover:not(:disabled) {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.5);
+        }
 
-.idea-card {
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 20px;
-    padding: 2rem;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    transition: all 0.3s ease;
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    position: relative;
-    overflow: hidden;
-}
+        .results {
+            display: none;
+            margin-top: 50px;
+            animation: fadeIn 0.6s ease-out;
+        }
 
-.idea-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, #667eea, #764ba2);
-}
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-.idea-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-}
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
 
-.idea-title {
-    font-size: 1.4rem;
-    font-weight: bold;
-    color: #333;
-    margin-bottom: 1rem;
-}
+        .stat {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid #f1f5f9;
+        }
 
-.idea-desc {
-    color: #666;
-    line-height: 1.6;
-    margin-bottom: 1.5rem;
-}
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+        }
 
-.idea-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-}
+        .ideas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
 
-.tag {
-    background: #667eea;
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 15px;
-    font-size: 0.8rem;
-    font-weight: 500;
-}
+        .idea-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid #f1f5f9;
+        }
 
-.level-badge {
-    display: inline-block;
-    padding: 0.3rem 0.8rem;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
-}
+        .idea-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
 
-.level-beginner { background: #4ade80; color: white; }
-.level-intermediate { background: #f59e0b; color: white; }
-.level-advanced { background: #ef4444; color: white; }
+        .image-container {
+            height: 250px;
+            position: relative;
+        }
 
-.idea-actions {
-    display: flex;
-    gap: 1rem;
-}
+        .room-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
-.btn {
-    padding: 0.6rem 1.2rem;
-    border: none;
-    border-radius: 25px;
-    cursor: pointer;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-}
+        .card-content {
+            padding: 30px;
+        }
 
-.btn-primary {
-    background: #667eea;
-    color: white;
-}
+        .color-swatch {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 3px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
 
-.btn-primary:hover {
-    background: #5a67d8;
-    transform: translateY(-2px);
-}
+        .btn-pinterest {
+            background: var(--pinterest) !important;
+            box-shadow: 0 8px 15px rgba(189, 8, 28, 0.3) !important;
+            margin-top: 20px;
+            font-size: 0.95rem;
+            padding: 15px;
+        }
 
-.btn-secondary {
-    background: transparent;
-    color: #667eea;
-    border: 2px solid #667eea;
-}
+        @media (max-width: 768px) {
+            .khalil-tag { top: 10px; right: 10px; padding: 8px 15px; font-size: 0.8rem; }
+            .form-section { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
 
-.btn-secondary:hover {
-    background: #667eea;
-    color: white;
-}
+    <div class="khalil-tag">
+        <i class="fas fa-code"></i> Designed by Khalil
+    </div>
 
-.loading {
-    text-align: center;
-    padding: 3rem;
-    font-size: 1.2rem;
-    color: rgba(255, 255, 255, 0.8);
-}
+    <div class="container">
+        <div class="hero">
+            <h1>✨ Room Ideas Generator</h1>
+            <p>AI-curated design concepts for your perfect space</p>
+        </div>
 
-.no-results {
-    text-align: center;
-    padding: 3rem;
-    color: rgba(255, 255, 255, 0.8);
-    grid-column: 1 / -1;
-}
+        <div class="form-section">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Room Type</label>
+                    <select id="roomType">
+                        <option value="bedroom">Bedroom</option>
+                        <option value="living">Living Room</option>
+                        <option value="office">Home Office</option>
+                        <option value="gaming" selected>Gaming Room</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Style</label>
+                    <select id="style">
+                        <option value="modern">Modern</option>
+                        <option value="minimalist">Minimalist</option>
+                        <option value="industrial">Industrial</option>
+                        <option value="cyberpunk">Cyberpunk</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Primary Color</label>
+                    <input type="text" id="color" placeholder="e.g. Neon Blue, Emerald, Matte Black">
+                </div>
+            </div>
+            <button class="btn-generate" onclick="generateIdeas()">
+                <i class="fas fa-wand-sparkles"></i> Generate Designs
+            </button>
+        </div>
 
-@media (max-width: 768px) {
-    .ideas-grid {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-    }
-    
-    .nav-links {
-        flex-wrap: wrap;
-        gap: 0.5rem;
-    }
-    
-    .stats {
-        flex-direction: column;
-        gap: 1rem;
-    }
-}
+        <div class="results" id="results">
+            <div class="stats" id="stats"></div>
+            <div class="ideas-grid" id="ideasGrid"></div>
+        </div>
+    </div>
+
+    <script>
+        async function generateIdeas() {
+            const btn = document.querySelector('.btn-generate');
+            const results = document.getElementById('results');
+            const grid = document.getElementById('ideasGrid');
+            
+            const type = document.getElementById('roomType').value;
+            const style = document.getElementById('style').value;
+            const color = document.getElementById('color').value || "aesthetic";
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Rendering...';
+            
+            await new Promise(r => setTimeout(r, 1200));
+
+            grid.innerHTML = '';
+            for(let i=1; i<=3; i++) {
+                const img = `https://images.unsplash.com/photo-1614332287897-cdc485fa562d?w=800&q=80&sig=${Math.random()}`; // Fallback sample
+                const dynamicImg = `https://source.unsplash.com/featured/800x600?${type},${style},${i}`;
+                
+                grid.innerHTML += `
+                    <div class="idea-card">
+                        <div class="image-container">
+                            <img src="${dynamicImg}" class="room-image" onerror="this.src='https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800'">
+                        </div>
+                        <div class="card-content">
+                            <h3>Option ${i}: ${style} ${type}</h3>
+                            <div class="color-swatch" style="background: ${color}"></div>
+                            <p>Featuring custom ${color} accents and optimized spatial flow for ${style} aesthetics.</p>
+                            <a href="https://www.pinterest.com/search/pins/?q=${style}%20${type}" target="_blank" style="text-decoration:none">
+                                <button class="btn-generate btn-pinterest"><i class="fab fa-pinterest"></i> View Inspiration</button>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }
+
+            document.getElementById('stats').innerHTML = `
+                <div class="stat"><h3>3</h3><span>Concepts</span></div>
+                <div class="stat"><h3>${style}</h3><span>Theme</span></div>
+                <div class="stat"><h3>${color}</h3><span>Palette</span></div>
+            `;
+
+            results.style.display = 'block';
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-wand-sparkles"></i> Generate New Designs';
+            results.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
